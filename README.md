@@ -1,50 +1,50 @@
-# Sewing-lemmaet i Lean 4
+# The sewing lemma in Lean 4
 
-Maskinsjekket bevis av sewing-lemmaet (Gubinelli 2004; Feyel–de La Pradelle 2006;
-Friz–Hairer, *A Course on Rough Paths*, Lemma 4.2) i Lean 4 og Mathlib. Young-integralet og
-rough-integralet er med som anvendelser.
+A machine-checked proof of the sewing lemma (Gubinelli 2004; Feyel–de La Pradelle 2006;
+Friz–Hairer, *A Course on Rough Paths*, Lemma 4.2) in Lean 4 with Mathlib, with the Young
+integral and the rough integral as applications.
 
-Alt er bevist uten `sorry`, og alle hovedresultatene avhenger bare av Leans tre
-standardaksiomer (`propext`, `Classical.choice`, `Quot.sound`).
+Everything is proved without `sorry`, and all main results depend only on Lean's three
+standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-## Innhold (`Sewing.lean`)
+## Contents (`Sewing.lean`)
 
-| Resultat | Lean-navn |
+| Result | Lean name |
 |---|---|
-| Maksimalulikhet for vilkårlige monotone partisjoner | `Sewing.Hyp.maximal` |
-| Sewing-lemmaet for en generell modulus ω: eksistens og entydighet | `Sewing.Hyp.exists_sew`, `Sewing.Hyp.sew_unique` |
-| Riemann-summer langs vilkårlige partisjoner | `Sewing.Hyp.riemann_sum_le` |
-| Hölder-versjonen, β > 1, og konvergens når masken går mot 0 | `Sewing.sewing_holder`, `Sewing.riemann_sum_holder` |
-| Young-integralet ∫ Y dX for α + γ > 1 | `Sewing.young_integral` |
-| Rough-integralet ∫ Y d𝐗 for α > 1/3 (skalar driver, Chen-relasjon, kontrollert sti) | `Sewing.rough_integral` |
+| Maximal inequality for arbitrary monotone partitions | `Sewing.Hyp.maximal` |
+| Sewing lemma for a general modulus ω: existence and uniqueness | `Sewing.Hyp.exists_sew`, `Sewing.Hyp.sew_unique` |
+| Riemann sums along arbitrary partitions | `Sewing.Hyp.riemann_sum_le` |
+| Hölder version, β > 1, and convergence as the mesh tends to 0 | `Sewing.sewing_holder`, `Sewing.riemann_sum_holder` |
+| Young integral ∫ Y dX for α + γ > 1 | `Sewing.young_integral` |
+| Rough integral ∫ Y d𝐗 for α > 1/3 (scalar driver, Chen's relation, controlled path) | `Sewing.rough_integral` |
 
-## Utsagnet
+## Statement
 
-Antakelsen er ‖δΞ_{s,u,t}‖ ≤ ω(t − s) for a ≤ s ≤ u ≤ t ≤ b, der
-δΞ_{s,u,t} = Ξ_{s,t} − Ξ_{s,u} − Ξ_{u,t}. Modulusen ω er ikke-negativ og monoton og
-oppfyller ω(x/2) ≤ θ·ω(x) med θ < 1/2. Da finnes det en entydig bane I med I(a) = 0 og
+Assume ‖δΞ_{s,u,t}‖ ≤ ω(t − s) for a ≤ s ≤ u ≤ t ≤ b, where
+δΞ_{s,u,t} = Ξ_{s,t} − Ξ_{s,u} − Ξ_{u,t}. The modulus ω is nonnegative and monotone and
+satisfies ω(x/2) ≤ θ·ω(x) with θ < 1/2. Then there is a unique path I with I(a) = 0 and
 
   ‖I(t) − I(s) − Ξ_{s,t}‖ ≤ 2/(1 − 2θ) · ω(t − s).
 
-For ω(x) = K·x^β er θ = 2^{−β}, og konstanten blir 2/(1 − 2^{1−β}).
+For ω(x) = K·x^β we have θ = 2^{−β}, and the constant becomes 2/(1 − 2^{1−β}).
 
-## Bevisstrategi
+## Proof strategy
 
-1. **Maksimalulikheten.** Partisjonen splittes i cellen som inneholder midtpunktet. Det gir
-   E(L) ≤ 2·E(L/2) + 2·ω(L) og dermed konstanten 2/(1 − 2θ) direkte, uten ζ(β) og uten
-   Youngs punktfjerning.
-2. **Konstruksjonen.** I(t) er grensen av dyadiske Riemann-summer J_n(t) langs gitteret
-   a + j(b − a)/2^n, der siste celle kuttes ved t. Når gitteret forfines, endres J_n(t) med
-   høyst ω(b − a)·(2θ)^n, så følgen er Cauchy. Siden I er en bane, kommer additiviteten
-   gratis.
-3. **Estimatet.** J_n(t) − J_n(s) er Riemann-summen langs gitteret klemt inn i [s, t], pluss
-   ett grenseledd fra cellen som inneholder s. Maksimalulikheten kontrollerer summen.
-4. **Entydighet.** En bane med ‖f(t) − f(s)‖ ≤ D·ω(t − s) er konstant, fordi
+1. **Maximal inequality.** Split the partition at the cell containing the midpoint. This
+   gives E(L) ≤ 2·E(L/2) + 2·ω(L), and hence the constant 2/(1 − 2θ) directly, without
+   ζ(β) and without Young's point-removal argument.
+2. **Construction.** I(t) is the limit of dyadic Riemann sums J_n(t) along the grid
+   a + j(b − a)/2^n, with the last cell cut off at t. Refining the grid changes J_n(t) by
+   at most ω(b − a)·(2θ)^n, so the sequence is Cauchy. Since I is a path, additivity comes
+   for free.
+3. **Estimate.** J_n(t) − J_n(s) is the Riemann sum along the grid clamped to [s, t], plus
+   one boundary term from the cell containing s. The maximal inequality controls the sum.
+4. **Uniqueness.** A path with ‖f(t) − f(s)‖ ≤ D·ω(t − s) is constant, since
    2^n·ω(x/2^n) ≤ (2θ)^n·ω(x) → 0.
 
-## Bygge
+## Building
 
-Krever [elan](https://github.com/leanprover/elan). Kjør dette fra prosjektmappen:
+Requires [elan](https://github.com/leanprover/elan). From the project directory:
 
 ```
 lake update
@@ -52,8 +52,8 @@ lake exe cache get
 lake build
 ```
 
-Prosjektet er festet til Mathlib-commit `a6b5aff` og Lean `v4.37.0-rc1`.
+The project is pinned to Mathlib commit `a6b5aff` and Lean `v4.37.0-rc1`.
 
-## Lisens
+## License
 
-Apache 2.0, samme lisens som Mathlib. Se `LICENSE`.
+Apache 2.0, the same license as Mathlib. See `LICENSE`.
