@@ -53,3 +53,7 @@ lake build
 ```
 
 Prosjektet er festet til Mathlib-commit `a6b5aff` og Lean `v4.37.0-rc1`.
+
+## Lisens
+
+Apache 2.0, samme lisens som Mathlib. Se `LICENSE`.
