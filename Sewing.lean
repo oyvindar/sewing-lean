@@ -1,6 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Normed.Module.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Normed.Module.Basic
 
 /-!
 # The sewing lemma
@@ -39,6 +41,8 @@ and Riemann sums `∑ Ξ_{tᵢ,tᵢ₊₁}` along any partition of `[s, t]` appr
 * `Sewing.rough_integral`: the rough integral `∫ Y d𝐗` of a controlled path against a
   (one-dimensional) `α`-Hölder rough path, `α > 1/3`.
 -/
+
+@[expose] public section
 
 open Finset Filter Topology
 
@@ -664,3 +668,5 @@ theorem rough_integral [NormedSpace ℝ E] [CompleteSpace E] {X : ℝ → ℝ} {
     _ = 2 * M ^ 2 * (t - s) ^ (3 * α) := by rw [hpow]; ring
 
 end Sewing
+
+end
