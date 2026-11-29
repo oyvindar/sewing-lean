@@ -1,0 +1,11 @@
+name = "sewing"
+version = "0.1.0"
+defaultTargets = ["Sewing"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "a6b5aff9c06c92731993815d424d92521d08d94c"
+
+[[lean_lib]]
+name = "Sewing"
